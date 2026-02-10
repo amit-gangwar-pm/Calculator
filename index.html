@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="calculator">
+    <div class="display">
+      <div class="expression" id="expression"></div>
+      <div class="result" id="result">0</div>
+    </div>
+
+    <div class="mode-bar">
+      <button class="mode-btn active" id="degBtn" onclick="controller.setAngleMode('deg')">DEG</button>
+      <button class="mode-btn" id="radBtn" onclick="controller.setAngleMode('rad')">RAD</button>
+      <div class="memory-indicator" id="memoryIndicator"></div>
+    </div>
+
+    <div class="buttons">
+      <!-- Row 1: Scientific functions -->
+      <button class="btn fn" onclick="controller.inputFunction('sin')">sin</button>
+      <button class="btn fn" onclick="controller.inputFunction('cos')">cos</button>
+      <button class="btn fn" onclick="controller.inputFunction('tan')">tan</button>
+      <button class="btn fn" onclick="controller.inputFunction('log')">log</button>
+      <button class="btn fn" onclick="controller.inputFunction('ln')">ln</button>
+
+      <!-- Row 2: Inverse trig + powers -->
+      <button class="btn fn" onclick="controller.inputFunction('asin')">sin⁻¹</button>
+      <button class="btn fn" onclick="controller.inputFunction('acos')">cos⁻¹</button>
+      <button class="btn fn" onclick="controller.inputFunction('atan')">tan⁻¹</button>
+      <button class="btn fn" onclick="controller.inputFunction('sqrt')">√</button>
+      <button class="btn fn" onclick="controller.inputFunction('cbrt')">∛</button>
+
+      <!-- Row 3: More scientific -->
+      <button class="btn fn" onclick="controller.inputOperator('^')">x^y</button>
+      <button class="btn fn" onclick="controller.inputFunction('square')">x²</button>
+      <button class="btn fn" onclick="controller.inputFunction('cube')">x³</button>
+      <button class="btn fn" onclick="controller.inputFunction('factorial')">x!</button>
+      <button class="btn fn" onclick="controller.inputFunction('reciprocal')">1/x</button>
+
+      <!-- Row 4: Constants + special -->
+      <button class="btn fn" onclick="controller.inputConstant('pi')">π</button>
+      <button class="btn fn" onclick="controller.inputConstant('e')">e</button>
+      <button class="btn fn" onclick="controller.inputFunction('abs')">|x|</button>
+      <button class="btn fn" onclick="controller.inputFunction('exp')">eˣ</button>
+      <button class="btn fn" onclick="controller.inputFunction('log2')">log₂</button>
+
+      <!-- Row 5: Memory + parentheses -->
+      <button class="btn memory" onclick="controller.memoryClear()">MC</button>
+      <button class="btn memory" onclick="controller.memoryRecall()">MR</button>
+      <button class="btn memory" onclick="controller.memoryAdd()">M+</button>
+      <button class="btn paren" onclick="controller.inputParenthesis('(')">(</button>
+      <button class="btn paren" onclick="controller.inputParenthesis(')')">)</button>
+
+      <!-- Row 6: Clear + digits row start -->
+      <button class="btn clear" onclick="controller.clear()">AC</button>
+      <button class="btn clear" onclick="controller.backspace()">⌫</button>
+      <button class="btn fn" onclick="controller.inputFunction('percent')">%</button>
+      <button class="btn operator" onclick="controller.inputOperator('/')">÷</button>
+      <button class="btn operator" onclick="controller.inputOperator('mod')">mod</button>
+
+      <!-- Row 7: 7 8 9 × -->
+      <button class="btn digit" onclick="controller.inputDigit('7')">7</button>
+      <button class="btn digit" onclick="controller.inputDigit('8')">8</button>
+      <button class="btn digit" onclick="controller.inputDigit('9')">9</button>
+      <button class="btn operator" onclick="controller.inputOperator('*')">×</button>
+      <button class="btn fn" onclick="controller.inputFunction('sinh')">sinh</button>
+
+      <!-- Row 8: 4 5 6 − -->
+      <button class="btn digit" onclick="controller.inputDigit('4')">4</button>
+      <button class="btn digit" onclick="controller.inputDigit('5')">5</button>
+      <button class="btn digit" onclick="controller.inputDigit('6')">6</button>
+      <button class="btn operator" onclick="controller.inputOperator('-')">−</button>
+      <button class="btn fn" onclick="controller.inputFunction('cosh')">cosh</button>
+
+      <!-- Row 9: 1 2 3 + -->
+      <button class="btn digit" onclick="controller.inputDigit('1')">1</button>
+      <button class="btn digit" onclick="controller.inputDigit('2')">2</button>
+      <button class="btn digit" onclick="controller.inputDigit('3')">3</button>
+      <button class="btn operator" onclick="controller.inputOperator('+')">+</button>
+      <button class="btn fn" onclick="controller.inputFunction('tanh')">tanh</button>
+
+      <!-- Row 10: 0 . ± = -->
+      <button class="btn digit zero" onclick="controller.inputDigit('0')">0</button>
+      <button class="btn digit" onclick="controller.inputDecimal()">.</button>
+      <button class="btn fn" onclick="controller.toggleSign()">±</button>
+      <button class="btn equals" onclick="controller.evaluate()">=</button>
+    </div>
+  </div>
+
+  <script src="src/calculator.js"></script>
+  <script src="src/controller.js"></script>
+</body>
+</html>

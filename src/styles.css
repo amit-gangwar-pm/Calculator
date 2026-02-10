@@ -1,0 +1,197 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #1a1a2e;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.calculator {
+  background: #16213e;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  width: 420px;
+}
+
+/* Display */
+.display {
+  background: #0f3460;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.expression {
+  color: #8899aa;
+  font-size: 14px;
+  min-height: 20px;
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+}
+
+.result {
+  color: #e6e6e6;
+  font-size: 32px;
+  font-weight: 300;
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* Mode bar */
+.mode-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.mode-btn {
+  background: #1a1a3e;
+  border: 1px solid #333;
+  color: #8899aa;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mode-btn.active {
+  background: #e94560;
+  color: #fff;
+  border-color: #e94560;
+}
+
+.memory-indicator {
+  color: #e94560;
+  font-size: 11px;
+  margin-left: auto;
+}
+
+/* Button grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.btn {
+  padding: 14px 4px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* Digit buttons */
+.btn.digit {
+  background: #1a1a3e;
+  color: #e6e6e6;
+  font-size: 18px;
+}
+
+.btn.digit:hover {
+  background: #252550;
+}
+
+/* Operator buttons */
+.btn.operator {
+  background: #e94560;
+  color: #fff;
+}
+
+.btn.operator:hover {
+  background: #ff5a75;
+}
+
+/* Function buttons */
+.btn.fn {
+  background: #0f3460;
+  color: #8cb4d8;
+  font-size: 13px;
+}
+
+.btn.fn:hover {
+  background: #1a4a7a;
+}
+
+/* Parenthesis buttons */
+.btn.paren {
+  background: #0f3460;
+  color: #8cb4d8;
+  font-size: 16px;
+}
+
+.btn.paren:hover {
+  background: #1a4a7a;
+}
+
+/* Memory buttons */
+.btn.memory {
+  background: #1a1a3e;
+  color: #e94560;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn.memory:hover {
+  background: #252550;
+}
+
+/* Clear buttons */
+.btn.clear {
+  background: #533460;
+  color: #e6c0d8;
+  font-size: 15px;
+}
+
+.btn.clear:hover {
+  background: #6a4578;
+}
+
+/* Equals button */
+.btn.equals {
+  background: #e94560;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.btn.equals:hover {
+  background: #ff5a75;
+}
+
+/* Zero button spans 2 columns */
+.btn.zero {
+  grid-column: span 2;
+}
+
+/* Keyboard focus */
+.btn:focus {
+  outline: 2px solid #e94560;
+  outline-offset: 2px;
+}
